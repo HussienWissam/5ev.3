@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Social Media</title>
+    <meta
+      name="description"
+      content="My social media profile with links."
+    />
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: rgba(255, 255, 255, 0.06);
+        --panel-2: rgba(255, 255, 255, 0.09);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.7);
+        --accent: #7c5cff;
+        --accent-2: #2ee9a6;
+        --border: rgba(255, 255, 255, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+        /* Space background */
+        background-color: #050814;
+        background-image:
+          /* more stars */
+          radial-gradient(
+            2px 2px at 5% 15%,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            2px 2px at 15% 35%,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            1.5px 1.5px at 25% 10%,
+            rgba(255, 255, 255, 0.85) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            2px 2px at 35% 45%,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            1.5px 1.5px at 45% 20%,
+            rgba(255, 255, 255, 0.8) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            2px 2px at 55% 60%,
+            rgba(255, 255, 255, 0.92) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            1.5px 1.5px at 65% 30%,
+            rgba(255, 255, 255, 0.85) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            2px 2px at 75% 15%,
+            rgba(255, 255, 255, 0.88) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            1.5px 1.5px at 82% 40%,
+            rgba(255, 255, 255, 0.8) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            2px 2px at 90% 25%,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            2px 2px at 92% 70%,
+            rgba(124, 92, 255, 0.95) 0%,
+            rgba(124, 92, 255, 0) 60%
+          ),
+          radial-gradient(
+            1.5px 1.5px at 72% 78%,
+            rgba(46, 233, 166, 0.9) 0%,
+            rgba(46, 233, 166, 0) 60%
+          ),
+          radial-gradient(
+            2px 2px at 50% 88%,
+            rgba(255, 255, 255, 0.88) 0%,
+            rgba(255, 255, 255, 0) 60%
+          ),
+          /* colored extras */
+          radial-gradient(
+              1.6px 1.6px at 8% 65%,
+              rgba(124, 92, 255, 0.85) 0%,
+              rgba(124, 92, 255, 0) 60%
+            ),
+          radial-gradient(
+            1.3px 1.3px at 28% 75%,
+            rgba(46, 233, 166, 0.75) 0%,
+            rgba(46, 233, 166, 0) 60%
+          ),
+          radial-gradient(
+            1.4px 1.4px at 60% 10%,
+            rgba(124, 92, 255, 0.75) 0%,
+            rgba(124, 92, 255, 0) 60%
+          ),
+          radial-gradient(
+            1.3px 1.3px at 40% 90%,
+            rgba(46, 233, 166, 0.7) 0%,
+            rgba(46, 233, 166, 0) 60%
+          ),
+          /* nebula */
+          radial-gradient(
+              900px 500px at 10% 0%,
+              rgba(124, 92, 255, 0.28) 0%,
+              transparent 55%
+            ),
+          radial-gradient(
+            700px 400px at 90% 20%,
+            rgba(46, 233, 166, 0.18) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            1200px 700px at 50% 120%,
+            rgba(255, 255, 255, 0.06) 0%,
+            transparent 55%
+          ),
+          linear-gradient(180deg, #050814 0%, #02030a 100%);
+
+        color: var(--text);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 60px;
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: 84px 1fr;
+        gap: 16px;
+        align-items: center;
+        padding: 18px;
+        border: 1px solid var(--border);
+        background: linear-gradient(
+          180deg,
+          var(--panel) 0%,
+          rgba(255, 255, 255, 0.03) 100%
+        );
+        border-radius: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background:
+          radial-gradient(
+            500px 200px at 30% 0%,
+            rgba(124, 92, 255, 0.35) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            420px 180px at 90% 20%,
+            rgba(46, 233, 166, 0.25) 0%,
+            transparent 55%
+          );
+        pointer-events: none;
+      }
+
+      header > * {
+        position: relative;
+      }
+
+      .avatar {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.12),
+          rgba(255, 255, 255, 0.02)
+        );
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .name {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .name h1 {
+        margin: 0;
+        font-size: clamp(22px, 3.5vw, 34px);
+        letter-spacing: -0.02em;
+      }
+
+      .tagline {
+        color: var(--muted);
+        margin: 0;
+        line-height: 1.4;
+      }
+
+      .topbar {
+        margin-top: 14px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      nav {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 14px;
+        padding: 8px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .nav-link {
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        color: var(--muted);
+      }
+
+      .nav-link:hover {
+        border-color: rgba(255, 255, 255, 0.18);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .pill button {
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        color: var(--text);
+        font-weight: 700;
+        padding: 0;
+      }
+
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 920px) {
+        .grid {
+          grid-template-columns: 1.1fr 0.9fr;
+        }
+      }
+
+      section {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      section h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+
+      .muted {
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .social-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      @media (min-width: 560px) {
+        .social-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .social {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.07),
+          rgba(255, 255, 255, 0.03)
+        );
+        border-radius: 16px;
+        padding: 14px;
+        transition:
+          transform 120ms ease,
+          border-color 120ms ease;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .social:hover {
+        transform: translateY(-2px);
+        border-color: rgba(124, 92, 255, 0.5);
+      }
+
+      .social .dot {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        background: rgba(124, 92, 255, 0.22);
+        border: 1px solid rgba(124, 92, 255, 0.35);
+      }
+
+      .social .label {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .social .label strong {
+        font-size: 14px;
+      }
+
+      .social .label span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .search {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .search input {
+        flex: 1;
+        min-width: 220px;
+        background: rgba(0, 0, 0, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: var(--text);
+        padding: 12px 12px;
+        border-radius: 14px;
+        outline: none;
+      }
+
+      .search input:focus {
+        border-color: rgba(124, 92, 255, 0.65);
+      }
+
+      .search button {
+        cursor: pointer;
+        border: 1px solid rgba(124, 92, 255, 0.6);
+        background: linear-gradient(
+          180deg,
+          rgba(124, 92, 255, 0.35),
+          rgba(124, 92, 255, 0.15)
+        );
+        color: var(--text);
+        padding: 12px 14px;
+        border-radius: 14px;
+        font-weight: 800;
+      }
+
+      .cards {
+        display: grid;
+        gap: 12px;
+      }
+
+      .card {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 16px;
+        padding: 14px;
+      }
+
+      .card .title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .card .title strong {
+        font-size: 14px;
+      }
+
+      .card .title span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 18px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Skip link for accessibility */
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 10px;
+        background: #fff;
+        color: #000;
+        padding: 8px 12px;
+        border-radius: 10px;
+        z-index: 999;
+      }
+
+      .skip-link:focus {
+        left: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="container">
+      <header>
+        <div class="avatar" aria-hidden="true">
+          <!-- Replace with your own avatar image if you have one -->
+          <img src="huhu.PNG" alt="png" />
+        </div>
+        <div class="name">
+          <h1>My Social Media</h1>
+          <p class="tagline">Welcome! That's my social links .</p>
+
+          <div class="topbar">
+            <nav aria-label="Primary">
+              <a class="nav-link" href="#home">Home</a>
+              <a class="nav-link" href="#about">About</a>
+              <a class="nav-link" href="#links">Links</a>
+            </nav>
+
+            <div class="pill" role="group" aria-label="Music toggle">
+              <span style="color: var(--muted); font-size: 13px">Music</span>
+              <button id="musicBtn" type="button">Off</button>
+            </div>
+
+            <div class="pill" role="group" aria-label="Theme toggle">
+              <span style="color: var(--muted); font-size: 13px">Theme</span>
+              <button id="themeBtn" type="button">Dark</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="grid">
+        <section id="home" aria-labelledby="homeTitle">
+          <h2 id="homeTitle">My Active Socials Media</h2>
+          <p class="muted">Hello everybody .</p>
+
+          <div class="cards" style="margin-top: 14px">
+            <article class="card">
+              <div class="title">
+                <strong>Instgram</strong>
+                <span>I'am Here Always </span>
+              </div>
+              <p class="muted" style="margin: 0">
+                <a
+                  href="https://www.instagram.com/5ev.3?igsh=MWVrbGJvMnpsdThkYw%3D%3D&utm_source=qr"
+                  target="_blank"
+                  style="color: var(--accent); font-weight: 800"
+                  >Follow</a
+                >
+                <-- Follow Me
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="title">
+                <strong>Telegram</strong>
+                <span>Evrey Time</span>
+              </div>
+              <p class="muted" style="margin: 0">
+                <a
+                  href="https://t.me/lrf_2"
+                  style="color: var(--accent); font-weight: 800"
+                  >Visit</a
+                >
+                <-- Contact Me
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="title">
+                <strong>Discord</strong>
+                <span> Alawys There</span>
+              </div>
+              <p class="muted" style="margin: 0">
+                <a
+                  href="https://discordapp.com/users/903650126231396402"
+                  style="color: var(--accent); font-weight: 800"
+                  >Send Message</a
+                >
+                <-- Add Me
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <aside>
+          <section id="about" aria-labelledby="aboutTitle">
+            <h2 id="aboutTitle">About Me</h2>
+            <p class="muted"><b>My name is Hussien Wissam. I am a student at UOTCE .</b></p>
+
+
+            <p class="muted" style="margin-top: 12px; font-size: 13px">
+              <a
+                href=""
+                style="color: var(--accent); font-weight: 800"
+                target="_blank"
+                rel="noreferrer"
+                >
+              </a>
+              Don't be sorry. Be better.
+            </p>
+          </section>
+        </aside>
+
+        <section id="links" aria-labelledby="linksTitle">
+          <h2 id="linksTitle">Social Links</h2>
+          <div class="social-grid" id="socialGrid">
+            <!-- Replace href values with your real URLs -->
+            <a
+              class="social"
+              href="https://www.instagram.com/5ev.3?igsh=MWVrbGJvMnpsdThkYw%3D%3D&utm_source=qr"
+              target="_blank"
+              rel="noreferrer"
+              data-keyword="instagram ig"
+            >
+            
+              <div class="dot">I</div>
+              <div class="label">
+                <strong>Instagram</strong>
+                <span>@5ev.3</span>
+              </div>
+            </a>
+           
+            <a
+              class="social"
+              href="https://discordapp.com/users/903650126231396402"
+              target="_blank"
+              rel="noreferrer"
+              data-keyword="instagram ig"
+            >
+              <div class="dot">D</div>
+              <div class="label">
+                <strong>Discord</strong>
+                <span>@5ev.3</span>
+              </div>
+            </a>
+            <a
+              class="social"
+              href="https://t.me/lrf_2"
+              target="_blank"
+              rel="noreferrer"
+              data-keyword="website site"
+            >
+              <div
+                class="dot"
+                style="
+                  background: hsla(194, 98%, 38%, 0.842);
+                  border-color: rgba(255, 255, 255, 0.25);
+                "
+              >
+                T
+              </div>
+              <div class="label">
+                <strong>Telegram</strong>
+                <span>@lrf_2</span>
+              </div>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span id="year"></span> My Social Media Accounts • Made by HWCE
+      </footer>
+    </div>
+
+    <!-- Audio (optional). Uses h.mp3 if it exists in the same folder. -->
+    <audio id="audio" src="kuku.mp3" preload="auto" autoplay loop></audio>
+
+    <script>
+      const yearEl = document.getElementById("year");
+      yearEl.textContent = new Date().getFullYear();
+
+      const audio = document.getElementById("audio");
+      const musicBtn = document.getElementById("musicBtn");
+
+      let isPlaying = false;
+
+      async function toggleMusic() {
+        try {
+          if (!isPlaying) {
+            await audio.play();
+            isPlaying = true;
+            musicBtn.textContent = "On";
+          } else {
+            audio.pause();
+            isPlaying = false;
+            musicBtn.textContent = "Off";
+          }
+        } catch (e) {
+          // If autoplay is blocked, user can still click again.
+          isPlaying = false;
+          musicBtn.textContent = "Off";
+          alert(
+            "Audio could not start. Click again or check that h.mp3 exists.",
+          );
+        }
+      }
+
+      musicBtn.addEventListener("click", toggleMusic);
+
+      // Theme toggle (dark/light)
+      const themeBtn = document.getElementById("themeBtn");
+      function setTheme(mode) {
+        const root = document.documentElement;
+        if (mode === "light") {
+          root.style.setProperty("--text", "rgba(10, 14, 26, 0.92)");
+          root.style.setProperty("--muted", "rgba(10, 14, 26, 0.65)");
+          root.style.setProperty("--border", "rgba(0, 0, 0, 0.14)");
+          root.style.setProperty("--panel", "rgba(0, 0, 0, 0.06)");
+          root.style.setProperty("--bg", "#f6f7ff");
+          document.body.style.backgroundColor = "#f6f7ff";
+          // Game of Thrones-ish light theme (parchment + smoke/embers)
+          document.body.style.backgroundImage =
+            "radial-gradient(1.2px 1.2px at 10% 20%, rgba(40,20,10,0.18) 0%, rgba(40,20,10,0) 60%)," +
+            "radial-gradient(1px 1px at 30% 80%, rgba(40,20,10,0.16) 0%, rgba(40,20,10,0) 60%)," +
+            "radial-gradient(1.4px 1.4px at 70% 25%, rgba(40,20,10,0.12) 0%, rgba(40,20,10,0) 60%)," +
+            "radial-gradient(1px 1px at 85% 60%, rgba(40,20,10,0.14) 0%, rgba(40,20,10,0) 60%)," +
+            "radial-gradient(900px 520px at 15% 15%, rgba(110,70,30,0.22) 0%, transparent 58%)," +
+            "radial-gradient(900px 520px at 85% 25%, rgba(170,90,40,0.10) 0%, transparent 60%)," +
+            "linear-gradient(180deg, #f3e8d6 0%, #ead8bb 70%, #dfc79f 100%)";
+
+          themeBtn.textContent = "Light";
+        } else {
+          // back to dark (use original palette)
+          root.style.setProperty("--text", "rgba(255, 255, 255, 0.92)");
+          root.style.setProperty("--muted", "rgba(255, 255, 255, 0.7)");
+          root.style.setProperty("--border", "rgba(255, 255, 255, 0.14)");
+          root.style.setProperty("--panel", "rgba(255, 255, 255, 0.06)");
+          root.style.setProperty("--bg", "#0b1220");
+          document.body.style.backgroundColor = "#050814";
+          // GoT vibe dark background (steel + embers)
+          document.body.style.backgroundImage =
+            "radial-gradient(1.1px 1.1px at 12% 18%, rgba(190,220,255,0.42) 0%, rgba(190,220,255,0) 60%)," +
+            "radial-gradient(1px 1px at 28% 72%, rgba(210,235,255,0.28) 0%, rgba(210,235,255,0) 60%)," +
+            "radial-gradient(1.3px 1.3px at 64% 25%, rgba(190,220,255,0.36) 0%, rgba(190,220,255,0) 60%)," +
+            "radial-gradient(1px 1px at 82% 62%, rgba(210,235,255,0.26) 0%, rgba(210,235,255,0) 60%)," +
+            "radial-gradient(900px 520px at 15% 90%, rgba(255, 120, 45, 0.12) 0%, transparent 60%)," +
+            "radial-gradient(650px 380px at 85% 85%, rgba(255, 80, 30, 0.10) 0%, transparent 60%)," +
+            "radial-gradient(1000px 600px at 90% 10%, rgba(110,170,255,0.14) 0%, transparent 58%)," +
+            "linear-gradient(180deg, #070a10 0%, #05060b 100%)";
+          themeBtn.textContent = "Dark";
+        }
+      }
+
+      let themeMode = "dark";
+      // default: dark
+      setTheme(themeMode);
+
+      themeBtn.addEventListener("click", () => {
+        themeMode = themeMode === "dark" ? "light" : "dark";
+        setTheme(themeMode);
+      });
+
+      // Simple search/filter for social links
+
+      const searchInput = document.getElementById("searchInput");
+      const searchBtn = document.getElementById("searchBtn");
+      const socialGrid = document.getElementById("socialGrid");
+
+      function normalize(s) {
+        return String(s || "")
+          .toLowerCase()
+          .trim();
+      }
+
+      function applyFilter(query) {
+        const q = normalize(query);
+        const cards = socialGrid.querySelectorAll(".social");
+
+        cards.forEach((a) => {
+          const keywords = a.getAttribute("data-keyword") || "";
+          const haystack = normalize(a.textContent) + " " + keywords;
+          const match = q === "" || haystack.includes(q);
+          a.style.display = match ? "" : "none";
+        });
+      }
+
+      searchBtn.addEventListener("click", () => applyFilter(searchInput.value));
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applyFilter(searchInput.value);
+        }
+      });
+
+      // Initialize filter
+      applyFilter("");
+    </script>
+  </body>
+</html>
